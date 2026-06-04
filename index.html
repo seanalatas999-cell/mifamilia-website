@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MiFamilia Padel adalah klub dan komunitas padel modern dengan lapangan premium, coaching profesional, dan membership fleksibel.">
+    <title>MiFamilia Padel Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #17201d;
+            --muted: #64716b;
+            --line: rgba(255, 255, 255, 0.22);
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: rgba(255, 255, 255, 0.88);
+            --cream: #f7f3ea;
+            --sage: #7f9274;
+            --forest: #1e3a34;
+            --clay: #b46644;
+            --copper: #d99a5f;
+            --aqua: #8bc6be;
+            --white: #ffffff;
+            --shadow-soft: 0 24px 70px rgba(23, 32, 29, 0.16);
+            --shadow-card: 0 16px 40px rgba(23, 32, 29, 0.11);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 10%, rgba(139, 198, 190, 0.28), transparent 30%),
+                radial-gradient(circle at 88% 12%, rgba(217, 154, 95, 0.22), transparent 28%),
+                linear-gradient(180deg, #fbf7ee 0%, #eef1e8 44%, #f7f3ea 100%);
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(30, 58, 52, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 52, 0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), transparent 78%);
+            z-index: -1;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-shell {
+            overflow: hidden;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 16px;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .nav-bar {
+            width: min(1160px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 10px 12px 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            color: var(--white);
+            pointer-events: auto;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(23, 32, 29, 0.36);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+            border-radius: var(--radius);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 42px;
+            height: 42px;
+            padding: 5px;
+            object-fit: cover;
+            object-position: center 36%;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 50%;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.22));
+        }
+
+        .brand-text {
+            color: var(--white);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            padding: 9px 12px;
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 13px;
+            font-weight: 700;
+            transition: color 180ms ease, background 180ms ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .nav-cta,
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .nav-cta,
+        .btn-primary {
+            color: #14201d;
+            background: linear-gradient(135deg, #f8d78c, var(--copper));
+            box-shadow: 0 12px 30px rgba(217, 154, 95, 0.35);
+        }
+
+        .btn-secondary {
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .btn:hover,
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 42px rgba(217, 154, 95, 0.38);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 132px 0 52px;
+            color: var(--white);
+            isolation: isolate;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(10, 22, 18, 0.88) 0%, rgba(10, 22, 18, 0.68) 42%, rgba(10, 22, 18, 0.22) 100%),
+                url("Foto_aktifitas/5.jpeg") center 42%/cover;
+            z-index: -2;
+            animation: hero-pan 18s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 180px;
+            background: linear-gradient(to bottom, transparent, #fbf7ee);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 34px;
+            align-items: end;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            animation: fade-up 700ms ease both;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--aqua);
+            box-shadow: 0 0 0 6px rgba(139, 198, 190, 0.16);
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            max-width: 810px;
+            margin: 18px 0 18px;
+            font-size: clamp(42px, 8vw, 86px);
+            line-height: 0.96;
+            font-weight: 800;
+            letter-spacing: 0;
+            animation: fade-up 700ms 90ms ease both;
+        }
+
+        .hero-lead {
+            max-width: 640px;
+            margin-bottom: 28px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: clamp(16px, 2vw, 20px);
+            animation: fade-up 700ms 170ms ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 48px;
+            animation: fade-up 700ms 250ms ease both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 720px;
+            animation: fade-up 700ms 330ms ease both;
+        }
+
+        .stat-card,
+        .glass-card,
+        .feature-card,
+        .package-card,
+        .contact-card {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius);
+        }
+
+        .stat-card {
+            padding: 16px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 28px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-card span {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .booking-card {
+            padding: 24px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.14);
+            animation: float-in 900ms 260ms ease both;
+        }
+
+        .booking-card h2 {
+            margin-bottom: 6px;
+            font-size: 22px;
+        }
+
+        .booking-card p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 14px;
+        }
+
+        .booking-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .booking-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .booking-row:last-child {
+            border-bottom: 0;
+        }
+
+        .booking-row span {
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .booking-row strong {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .booking-thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 0 0 20px;
+        }
+
+        .booking-thumb {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .booking-thumb img {
+            transform: scale(1.03);
+            transition: transform 460ms ease;
+        }
+
+        .booking-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(23, 32, 29, 0.5), transparent 60%);
+        }
+
+        .booking-thumb:hover img {
+            transform: scale(1.12);
+        }
+
+        section {
+            position: relative;
+            padding: 88px 0;
+        }
+
+        .section-kicker {
+            margin-bottom: 10px;
+            color: var(--clay);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(260px, 0.62fr);
+            gap: 28px;
+            align-items: end;
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 0;
+            font-size: clamp(32px, 5vw, 56px);
+            line-height: 1.02;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .section-heading p {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .experience {
+            margin-top: -58px;
+            padding-top: 0;
+            z-index: 3;
+        }
+
+        .experience-panel {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.78);
+        }
+
+        .experience-media {
+            min-height: 420px;
+            position: relative;
+        }
+
+        .experience-media::after {
+            content: "Open play every week";
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            padding: 9px 12px;
+            color: var(--white);
+            background: rgba(23, 32, 29, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .experience-content {
+            padding: clamp(28px, 5vw, 56px);
+        }
+
+        .experience-content h2 {
+            margin-bottom: 18px;
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.04;
+        }
+
+        .experience-content p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .metric {
+            padding: 16px;
+            background: rgba(30, 58, 52, 0.06);
+            border: 1px solid rgba(30, 58, 52, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--forest);
+            font-size: 24px;
+            line-height: 1.1;
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .club-profile {
+            padding-top: 28px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .profile-copy h2 {
+            margin-bottom: 18px;
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.02;
+        }
+
+        .profile-copy p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .pillar-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .pillar-list span {
+            padding: 9px 12px;
+            color: var(--forest);
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(30, 58, 52, 0.1);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .profile-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .profile-card {
+            min-height: 210px;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            transition: transform 220ms ease, background 220ms ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .profile-card span {
+            display: block;
+            margin-bottom: 18px;
+            color: var(--clay);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .profile-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            line-height: 1.16;
+        }
+
+        .profile-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            min-height: 250px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.76);
+            transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 24px 64px rgba(23, 32, 29, 0.16);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 26px;
+            color: var(--forest);
+            background: linear-gradient(135deg, rgba(139, 198, 190, 0.48), rgba(217, 154, 95, 0.24));
+            border: 1px solid rgba(30, 58, 52, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .values {
+            padding-top: 24px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .value-card {
+            position: relative;
+            min-height: 310px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 24% 20%, rgba(248, 215, 140, 0.72), transparent 27%),
+                radial-gradient(circle at 78% 28%, rgba(139, 198, 190, 0.58), transparent 30%),
+                linear-gradient(135deg, #1e3a34, #b46644);
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            isolation: isolate;
+        }
+
+        .value-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 34px 34px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .value-card::after {
+            content: attr(data-mark);
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            color: rgba(255, 255, 255, 0.18);
+            font-size: 72px;
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .value-card:nth-child(2) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 22% 24%, rgba(139, 198, 190, 0.68), transparent 28%),
+                radial-gradient(circle at 82% 20%, rgba(248, 215, 140, 0.42), transparent 28%),
+                linear-gradient(135deg, #1f5149, #3d6c86);
+        }
+
+        .value-card:nth-child(3) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 76% 24%, rgba(217, 154, 95, 0.7), transparent 30%),
+                radial-gradient(circle at 20% 78%, rgba(255, 255, 255, 0.3), transparent 26%),
+                linear-gradient(135deg, #2b3c36, #b46644);
+        }
+
+        .value-card:nth-child(4) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 28% 24%, rgba(247, 243, 234, 0.58), transparent 30%),
+                radial-gradient(circle at 78% 80%, rgba(139, 198, 190, 0.48), transparent 25%),
+                linear-gradient(135deg, #30443a, #7f9274);
+        }
+
+        .value-card:nth-child(5) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 70% 22%, rgba(248, 215, 140, 0.64), transparent 28%),
+                radial-gradient(circle at 20% 74%, rgba(139, 198, 190, 0.45), transparent 28%),
+                linear-gradient(135deg, #1e3a34, #6a7d63);
+        }
+
+        .value-card:nth-child(6) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 24% 28%, rgba(139, 198, 190, 0.7), transparent 30%),
+                radial-gradient(circle at 80% 78%, rgba(217, 154, 95, 0.48), transparent 26%),
+                linear-gradient(135deg, #214b65, #7f9274);
+        }
+
+        .value-card:nth-child(7) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 76% 28%, rgba(248, 215, 140, 0.66), transparent 30%),
+                radial-gradient(circle at 18% 70%, rgba(247, 243, 234, 0.36), transparent 26%),
+                linear-gradient(135deg, #1e3a34, #8a5f47);
+        }
+
+        .value-card:nth-child(8) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 26% 22%, rgba(247, 243, 234, 0.66), transparent 30%),
+                radial-gradient(circle at 78% 72%, rgba(139, 198, 190, 0.42), transparent 27%),
+                linear-gradient(135deg, #25302c, #6e766d);
+        }
+
+        .value-card:nth-child(9) {
+            background:
+                linear-gradient(145deg, rgba(23, 32, 29, 0.18), rgba(23, 32, 29, 0.72)),
+                radial-gradient(circle at 24% 72%, rgba(217, 154, 95, 0.68), transparent 30%),
+                radial-gradient(circle at 78% 22%, rgba(248, 215, 140, 0.44), transparent 28%),
+                linear-gradient(135deg, #1e3a34, #735640);
+        }
+
+        .value-content {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(23, 32, 29, 0.88), rgba(23, 32, 29, 0.18));
+        }
+
+        .value-label {
+            display: inline-flex;
+            width: fit-content;
+            margin-bottom: 14px;
+            padding: 7px 10px;
+            color: #17201d;
+            background: #f8d78c;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .value-card h3 {
+            margin-bottom: 8px;
+            font-size: 22px;
+            line-height: 1.12;
+        }
+
+        .value-card p {
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+        }
+
+        .reveal.visible .value-card {
+            animation: gallery-pop 760ms ease forwards;
+        }
+
+        .reveal.visible .value-card:nth-child(2) {
+            animation-delay: 70ms;
+        }
+
+        .reveal.visible .value-card:nth-child(3) {
+            animation-delay: 140ms;
+        }
+
+        .reveal.visible .value-card:nth-child(4) {
+            animation-delay: 210ms;
+        }
+
+        .reveal.visible .value-card:nth-child(5) {
+            animation-delay: 280ms;
+        }
+
+        .reveal.visible .value-card:nth-child(6) {
+            animation-delay: 350ms;
+        }
+
+        .reveal.visible .value-card:nth-child(7) {
+            animation-delay: 420ms;
+        }
+
+        .reveal.visible .value-card:nth-child(8) {
+            animation-delay: 490ms;
+        }
+
+        .reveal.visible .value-card:nth-child(9) {
+            animation-delay: 560ms;
+        }
+
+        .packages {
+            color: var(--white);
+            background:
+                linear-gradient(135deg, rgba(23, 32, 29, 0.94), rgba(30, 58, 52, 0.92)),
+                url("Foto_aktifitas/6.jpeg") center/cover fixed;
+        }
+
+        .packages .section-heading p,
+        .packages .section-kicker {
+            color: rgba(255, 255, 255, 0.74);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .package-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.12);
+            transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .package-card.featured {
+            background: rgba(217, 154, 95, 0.22);
+            border-color: rgba(248, 215, 140, 0.62);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        .badge {
+            width: fit-content;
+            margin-bottom: 18px;
+            padding: 7px 10px;
+            color: #12201c;
+            background: #f8d78c;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .package-name {
+            margin-bottom: 12px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .package-price {
+            margin-bottom: 6px;
+            font-size: 42px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .package-period {
+            margin-bottom: 26px;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .package-features {
+            display: grid;
+            gap: 11px;
+            margin: 0 0 28px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .package-features li {
+            position: relative;
+            padding-left: 25px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+        }
+
+        .package-features li::before {
+            content: "\2713";
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #f8d78c;
+            font-weight: 900;
+        }
+
+        .package-card .btn {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr 0.9fr;
+            grid-auto-rows: 235px;
+            gap: 14px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(23, 32, 29, 0.7), transparent 58%);
+            opacity: 0.9;
+        }
+
+        .gallery-item img {
+            transition: transform 480ms ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .reveal.visible .gallery-item {
+            animation: gallery-pop 760ms ease forwards;
+        }
+
+        .reveal.visible .gallery-item:nth-child(2) {
+            animation-delay: 90ms;
+        }
+
+        .reveal.visible .gallery-item:nth-child(3) {
+            animation-delay: 160ms;
+        }
+
+        .reveal.visible .gallery-item:nth-child(4) {
+            animation-delay: 230ms;
+        }
+
+        .reveal.visible .gallery-item:nth-child(5) {
+            animation-delay: 300ms;
+        }
+
+        .reveal.visible .gallery-item:nth-child(6) {
+            animation-delay: 370ms;
+        }
+
+        .gallery-label {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 16px;
+            z-index: 2;
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        .about {
+            padding-top: 24px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+            min-height: 480px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(23, 32, 29, 0.38), transparent 55%);
+        }
+
+        .about-card {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            z-index: 2;
+            padding: 18px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+        }
+
+        .about-card strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 18px;
+        }
+
+        .about-card span {
+            color: rgba(255, 255, 255, 0.74);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .about-content h2 {
+            margin-bottom: 18px;
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.04;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .about-points {
+            display: grid;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .about-point {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 14px;
+            align-items: start;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(30, 58, 52, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .about-point span {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+            background: var(--forest);
+            border-radius: var(--radius);
+            font-weight: 900;
+        }
+
+        .about-point strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .about-point p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .team {
+            padding-top: 24px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .team-card {
+            position: relative;
+            min-height: 620px;
+            overflow: hidden;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+        }
+
+        .team-card img {
+            transition: transform 520ms ease, filter 520ms ease;
+        }
+
+        .team-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top, rgba(23, 32, 29, 0.82) 0%, rgba(23, 32, 29, 0.36) 48%, rgba(23, 32, 29, 0.06) 100%);
+        }
+
+        .team-card:hover img {
+            transform: scale(1.045);
+            filter: saturate(1.08);
+        }
+
+        .team-info {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            z-index: 2;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+        }
+
+        .team-role {
+            display: inline-flex;
+            width: fit-content;
+            margin-bottom: 14px;
+            padding: 7px 10px;
+            color: #17201d;
+            background: #f8d78c;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .team-info h3 {
+            margin-bottom: 10px;
+            font-size: clamp(24px, 3vw, 34px);
+            line-height: 1.08;
+        }
+
+        .team-info p {
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 14px;
+        }
+
+        .reveal.visible .team-card {
+            animation: team-rise 780ms ease forwards;
+        }
+
+        .reveal.visible .team-card:nth-child(2) {
+            animation-delay: 140ms;
+        }
+
+        .contact {
+            padding-bottom: 0;
+        }
+
+        .contact-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.55fr);
+            gap: 22px;
+            padding: clamp(24px, 4vw, 42px);
+            color: var(--white);
+            background:
+                linear-gradient(135deg, rgba(30, 58, 52, 0.92), rgba(23, 32, 29, 0.92)),
+                url("Foto_aktifitas/3.jpeg") center 34%/cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-panel h2 {
+            max-width: 620px;
+            margin-bottom: 18px;
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.02;
+        }
+
+        .contact-panel p {
+            max-width: 580px;
+            color: rgba(255, 255, 255, 0.74);
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 14px;
+            padding: 22px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        .contact-row {
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .contact-row:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .contact-row span {
+            display: block;
+            margin-bottom: 3px;
+            color: rgba(255, 255, 255, 0.58);
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-row a,
+        .contact-row strong {
+            color: var(--white);
+            font-size: 15px;
+        }
+
+        .site-footer {
+            margin-top: 42px;
+            padding: 26px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            border-top: 1px solid rgba(30, 58, 52, 0.12);
+            padding-top: 22px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-links a {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            color: var(--forest);
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(30, 58, 52, 0.1);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 900;
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+            background: var(--white);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 700ms ease, transform 700ms ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-in {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hero-pan {
+            from {
+                background-position: center 42%;
+                filter: saturate(0.98);
+            }
+            to {
+                background-position: center 50%;
+                filter: saturate(1.12);
+            }
+        }
+
+        @keyframes gallery-pop {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes team-rise {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 1ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .nav-bar {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid,
+            .experience-panel,
+            .profile-grid,
+            .about-grid,
+            .team-grid,
+            .contact-panel,
+            .section-heading {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 126px;
+            }
+
+            .booking-card {
+                max-width: 560px;
+            }
+
+            .features-grid,
+            .profile-highlights,
+            .values-grid,
+            .packages-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                width: min(100% - 28px, 1160px);
+            }
+
+            .site-header {
+                top: 10px;
+            }
+
+            .nav-bar {
+                width: min(100% - 20px, 1160px);
+                padding: 10px;
+            }
+
+            .brand {
+                max-width: 190px;
+                font-size: 15px;
+            }
+
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+                padding: 4px;
+            }
+
+            .nav-cta {
+                min-height: 38px;
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 116px 0 40px;
+            }
+
+            .hero-actions {
+                margin-bottom: 28px;
+            }
+
+            .profile-card {
+                min-height: auto;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-stats,
+            .metric-strip,
+            .profile-highlights,
+            .features-grid,
+            .values-grid,
+            .packages-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-card {
+                min-height: 270px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            section {
+                padding: 62px 0;
+            }
+
+            .experience {
+                margin-top: -22px;
+            }
+
+            .experience-media,
+            .about-visual {
+                min-height: 340px;
+            }
+
+            .team-card {
+                min-height: 520px;
+            }
+
+            .gallery-grid {
+                grid-auto-rows: 230px;
+            }
+
+            .gallery-item:first-child {
+                grid-row: auto;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: auto;
+            }
+
+            .footer-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="nav-bar">
+                <a class="brand" href="#top" aria-label="MiFamilia Padel">
+                    <img class="brand-logo" src="logo_mifamilia.png" alt="MiFamilia Padel Club">
+                    <span class="brand-text">MiFamilia Padel</span>
+                </a>
+                <nav class="nav-links" aria-label="Navigasi utama">
+                    <a href="#experience">Experience</a>
+                    <a href="#features">Fasilitas</a>
+                    <a href="#values">Values</a>
+                    <a href="#packages">Membership</a>
+                    <a href="#gallery">Galeri</a>
+                    <a href="#team">Team</a>
+                    <a href="#contact">Kontak</a>
+                </nav>
+                <a class="nav-cta" href="#contact">Book Court</a>
+            </div>
+        </header>
+
+        <main id="top">
+            <section class="hero" aria-label="MiFamilia Padel Club">
+                <div class="container hero-grid">
+                    <div>
+                        <div class="eyebrow">Premium family padel club</div>
+                        <h1>Main padel, bawa keluarga, dan tetap bisa produktif.</h1>
+                        <p class="hero-lead">Mi Familia adalah padel club premium yang ramah keluarga: tempat untuk bermain, membawa anak, bertemu komunitas, hingga meeting santai di VIP lounge.</p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#packages">Lihat Membership</a>
+                            <a class="btn btn-secondary" href="#gallery">Lihat Galeri</a>
+                        </div>
+                        <div class="hero-stats" aria-label="Ringkasan MiFamilia">
+                            <div class="stat-card">
+                                <strong>5</strong>
+                                <span>International courts</span>
+                            </div>
+                            <div class="stat-card">
+                                <strong>18+</strong>
+                                <span>Sesi komunitas per minggu</span>
+                            </div>
+                            <div class="stat-card">
+                                <strong>100+</strong>
+                                <span>Kapasitas parkir mobil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="booking-card glass-card" aria-label="Info booking cepat">
+                        <h2>Next open slots</h2>
+                            <p>Jadwal favorit untuk sparring, family play, dan sesi santai bersama komunitas.</p>
+                        <div class="booking-thumbs" aria-label="Preview aktivitas club">
+                            <div class="booking-thumb">
+                                <img src="Foto_aktifitas/1.jpeg" alt="Aktivitas member MiFamilia di lapangan">
+                            </div>
+                            <div class="booking-thumb">
+                                <img src="Foto_aktifitas/2.jpeg" alt="Pemain padel MiFamilia saat rally">
+                            </div>
+                            <div class="booking-thumb">
+                                <img src="Foto_aktifitas/6.jpeg" alt="Aktivitas latihan padel di MiFamilia">
+                            </div>
+                        </div>
+                        <div class="booking-list">
+                            <div class="booking-row">
+                                <span>Morning</span>
+                                <strong>07.00 - 10.00</strong>
+                            </div>
+                            <div class="booking-row">
+                                <span>Prime time</span>
+                                <strong>18.00 - 22.00</strong>
+                            </div>
+                            <div class="booking-row">
+                                <span>Coaching</span>
+                                <strong>Private / Group</strong>
+                            </div>
+                        </div>
+                        <a class="btn btn-primary" href="https://wa.me/6282166888911">Reserve via WhatsApp</a>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="experience reveal" id="experience">
+                <div class="container">
+                    <div class="experience-panel glass-card">
+                        <div class="experience-media">
+                            <img src="Foto_aktifitas/5.jpeg" alt="Aktivitas pertandingan padel di MiFamilia">
+                        </div>
+                        <div class="experience-content">
+                            <p class="section-kicker">Club experience</p>
+                            <h2>Padel club premium yang tetap nyaman untuk keluarga.</h2>
+                            <p>Mi Familia Padel Club bukan hanya tempat bermain padel. Kami menghadirkan ruang yang premium, aman, dan kids friendly, sehingga member bisa bermain serius, membawa keluarga, sekaligus tetap punya tempat yang nyaman untuk meeting atau networking.</p>
+                            <div class="metric-strip" aria-label="Fasilitas utama">
+                                <div class="metric">
+                                    <strong>5</strong>
+                                    <span>International courts</span>
+                                </div>
+                                <div class="metric">
+                                    <strong>100</strong>
+                                    <span>Car parking bays</span>
+                                </div>
+                                <div class="metric">
+                                    <strong>50</strong>
+                                    <span>Motorbike parking</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="club-profile reveal">
+                <div class="container profile-grid">
+                    <div class="profile-copy">
+                        <p class="section-kicker">Mi Familia Concept</p>
+                        <h2>Tempat main padel yang premium, family-friendly, dan produktif.</h2>
+                        <p>Mi Familia dibangun untuk orang yang ingin menikmati olahraga premium tanpa meninggalkan kenyamanan keluarga. Anda bisa datang untuk bermain padel, membawa anak ke playground, mengajak pasangan atau keluarga, sekaligus tetap punya ruang untuk meeting kerja di VIP lounge.</p>
+                        <p>Konsepnya sederhana: satu tempat untuk olahraga, keluarga, komunitas, dan relasi profesional, dalam lingkungan yang aman, rapi, dan berkelas.</p>
+                        <div class="pillar-list" aria-label="Pilar utama Mi Familia">
+                            <span>Fasilitas Internasional</span>
+                            <span>Komunitas Profesional</span>
+                            <span>Kids Friendly</span>
+                            <span>VIP Lounge & Meeting</span>
+                        </div>
+                    </div>
+                    <div class="profile-highlights">
+                        <article class="profile-card">
+                            <span>Pillar 01</span>
+                            <h3>Bisa main, bisa networking.</h3>
+                            <p>Atmosfer klub dibuat nyaman untuk bertemu komunitas profesional, ngobrol santai, atau membangun relasi tanpa terasa formal.</p>
+                        </article>
+                        <article class="profile-card">
+                            <span>Pillar 02</span>
+                            <h3>Nyaman membawa keluarga.</h3>
+                            <p>Area bermain anak, fasilitas lengkap, dan alur kunjungan yang rapi membuat orang tua bisa bermain dengan lebih tenang.</p>
+                        </article>
+                        <article class="profile-card">
+                            <span>Pillar 03</span>
+                            <h3>VIP lounge untuk kerja dan santai.</h3>
+                            <p>Member bisa menunggu, meeting ringan, client entertainment, atau bersantai setelah bermain di ruang yang lebih private.</p>
+                        </article>
+                        <article class="profile-card">
+                            <span>Pillar 04</span>
+                            <h3>Premium tanpa terasa kaku.</h3>
+                            <p>Pengalaman klub tetap berkelas, tetapi hangat untuk first-timer, pemain kompetitif, keluarga, dan tamu bisnis.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features reveal" id="features">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Why MiFamilia</p>
+                            <h2>Mengapa Mi Familia cocok untuk olahraga, keluarga, dan kerja?</h2>
+                        </div>
+                        <p>Setiap detail dirancang agar Anda bisa bermain padel dengan fasilitas premium, membawa keluarga dengan nyaman, dan tetap punya ruang untuk meeting atau networking.</p>
+                    </div>
+                    <div class="features-grid">
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M4 16V8l8-4 8 4v8l-8 4-8-4Z" stroke="currentColor" stroke-width="2"/><path d="m8 10 4 2 4-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3>Adidas private court</h3>
+                            <p>Nikmati eksklusivitas dan privasi penuh di lapangan privat berstandar internasional dengan closing system khusus.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M16 11a4 4 0 1 0-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3>5 international courts</h3>
+                            <p>Seluruh court didukung permukaan premium, pencahayaan profesional, sirkulasi udara maksimal, dan LED scoreboards di setiap lapangan.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M7 8h10M7 12h6M5 20l3-3h11V5H5v15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                            </div>
+                            <h3>Professional community</h3>
+                            <p>Komunitas kami ideal untuk membangun relasi yang relevan, baik untuk social play, sparring kompetitif, maupun networking santai.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M7 4v16M17 4v16M4 8h20M4 16h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3>Kids friendly</h3>
+                            <p>Saat Anda bermain, anak-anak bisa menikmati playground yang aman dan nyaman di lingkungan club.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M6 20h12M8 20V8a4 4 0 0 1 8 0v12" stroke="currentColor" stroke-width="2"/><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3>VIP lounge & amenities</h3>
+                            <p>VIP lounge, pro shop, restaurant and cafe, musholla nyaman, dan fasilitas pendukung membuat kunjungan terasa lengkap.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6h.01M18 18h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3>Accessible & spacious</h3>
+                            <p>Area parkir luas hingga 100 mobil dan 50 motor memastikan kunjungan member dan tamu tetap nyaman sejak datang.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="values reveal" id="values">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Mi Familia Values</p>
+                            <h2>Value yang membuat Mi Familia terasa premium dan keluarga banget.</h2>
+                        </div>
+                        <p>Setiap fasilitas dibuat untuk mendukung tiga kebutuhan utama: bermain padel, membawa keluarga, dan tetap nyaman untuk meeting atau bersantai.</p>
+                    </div>
+                    <div class="values-grid">
+                        <article class="value-card" data-mark="01">
+                            <div class="value-content">
+                                <span class="value-label">Adidas Court</span>
+                                <h3>Private court dengan closing system.</h3>
+                                <p>Lapangan privat untuk pengalaman bermain yang lebih eksklusif, nyaman, dan terjaga privasinya.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="02">
+                            <div class="value-content">
+                                <span class="value-label">International Court</span>
+                                <h3>Standar lapangan internasional.</h3>
+                                <p>Permukaan premium, lighting profesional, sirkulasi udara baik, dan scoreboard LED untuk permainan yang serius.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="03">
+                            <div class="value-content">
+                                <span class="value-label">VIP Lounge</span>
+                                <h3>Meeting, networking, dan santai.</h3>
+                                <p>Area lounge yang private untuk meeting ringan, client entertainment, atau bersantai setelah bermain.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="04">
+                            <div class="value-content">
+                                <span class="value-label">Kids Friendly</span>
+                                <h3>Taman bermain anak.</h3>
+                                <p>Tersedia playground anak yang aman dan nyaman, sehingga keluarga bisa menikmati waktu di club tanpa khawatir.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="05">
+                            <div class="value-content">
+                                <span class="value-label">Pro Shop</span>
+                                <h3>Perlengkapan padel premium.</h3>
+                                <p>Pro shop untuk kebutuhan raket, apparel, dan gear pilihan yang mendukung performa member.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="06">
+                            <div class="value-content">
+                                <span class="value-label">Cafe</span>
+                                <h3>Tempat kumpul keluarga dan relasi.</h3>
+                                <p>Cafe dan restaurant menjadi ruang sosial untuk recovery, meeting santai, dan quality time bersama keluarga.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="07">
+                            <div class="value-content">
+                                <span class="value-label">Mushola</span>
+                                <h3>Fasilitas ibadah yang nyaman.</h3>
+                                <p>Mushola dirancang agar member dan tamu tetap nyaman menjalankan kebutuhan ibadah di area klub.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="08">
+                            <div class="value-content">
+                                <span class="value-label">Toilet Mewah</span>
+                                <h3>Detail hospitality yang bersih.</h3>
+                                <p>Area toilet dan amenities dibuat rapi untuk menjaga pengalaman premium dari awal sampai akhir kunjungan.</p>
+                            </div>
+                        </article>
+                        <article class="value-card" data-mark="09">
+                            <div class="value-content">
+                                <span class="value-label">Parkir Luas</span>
+                                <h3>Akses datang yang lebih mudah.</h3>
+                                <p>Kapasitas parkir luas mendukung kenyamanan member, tamu keluarga, dan kebutuhan event komunitas.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="packages reveal" id="packages">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Membership</p>
+                            <h2>Membership untuk bermain, networking, dan membawa keluarga.</h2>
+                        </div>
+                        <p>Mi Familia membuka akses untuk member high-value, keluarga urban, dan perusahaan yang ingin menjadikan padel sebagai ruang olahraga, relasi, family time, dan client entertainment.</p>
+                    </div>
+                    <div class="packages-grid">
+                        <article class="package-card">
+                            <div class="badge">Soft launch</div>
+                            <div class="package-name">Founding Members</div>
+                            <div class="package-price">100</div>
+                            <div class="package-period">anggota pendiri</div>
+                            <ul class="package-features">
+                                <li>100 Founding Members pada fase soft launch</li>
+                                <li>Pertumbuhan member sekitar 15% setiap bulan</li>
+                                <li>Target menuju 1.000+ member aktif</li>
+                                <li>Profil member high-value: eksekutif, pengusaha, dokter, pengacara, hingga selebriti</li>
+                            </ul>
+                            <a class="btn btn-secondary" href="#contact">Daftar Membership</a>
+                        </article>
+
+                        <article class="package-card featured">
+                            <div class="badge">Exclusive access</div>
+                            <div class="package-name">Member Benefits</div>
+                            <div class="package-price">5+1</div>
+                            <div class="package-period">courts access</div>
+                            <ul class="package-features">
+                                <li>Akses prioritas ke 5 international standard courts</li>
+                                <li>1 Adidas Private Court dengan closing system untuk privasi total</li>
+                                <li>VIP lounge, children's playground, pro shop, restaurant dan cafe</li>
+                                <li>3-5 community games setiap minggu</li>
+                                <li>2 turnamen kompetitif setiap bulan</li>
+                            </ul>
+                            <a class="btn btn-primary" href="#contact">Tanya Benefit</a>
+                        </article>
+
+                        <article class="package-card">
+                            <div class="badge">Partnership</div>
+                            <div class="package-name">Corporate Package</div>
+                            <div class="package-price">50-100h</div>
+                            <div class="package-period">complimentary passes</div>
+                            <ul class="package-features">
+                                <li>Paket sponsorship untuk perusahaan dan brand</li>
+                                <li>Kuota korporat untuk client entertainment</li>
+                                <li>Benefit 50 hingga 100 jam gratis dalam kemitraan tahunan</li>
+                                <li>Cocok untuk corporate team-building dan activation</li>
+                            </ul>
+                            <a class="btn btn-secondary" href="#contact">Diskusi Corporate</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery reveal" id="gallery">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Gallery</p>
+                            <h2>Suasana klub yang terang, aktif, dan mudah dinikmati.</h2>
+                        </div>
+                        <p>Foto aktivitas asli member sekarang jadi pusat visual homepage, dengan komposisi yang menonjolkan gerak, fokus, dan nuansa komunitas.</p>
+                    </div>
+                    <div class="gallery-grid">
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/2.jpeg" alt="Pemain MiFamilia sedang melakukan rally di lapangan">
+                            <figcaption class="gallery-label">Match rhythm</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/1.jpeg" alt="Member MiFamilia bersiap menerima bola">
+                            <figcaption class="gallery-label">Ready stance</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/4.jpeg" alt="Pemain MiFamilia dengan raket padel saat fokus bermain">
+                            <figcaption class="gallery-label">Focus play</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/5.jpeg" alt="Aksi padel di dalam lapangan MiFamilia">
+                            <figcaption class="gallery-label">Club energy</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/3.jpeg" alt="Member MiFamilia sedang latihan di lapangan">
+                            <figcaption class="gallery-label">Training session</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="Foto_aktifitas/6.jpeg" alt="Pemain MiFamilia siap menerima serangan lawan">
+                            <figcaption class="gallery-label">Game focus</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about reveal" id="about">
+                <div class="container about-grid">
+                    <div class="about-visual">
+                        <img src="Foto_aktifitas/6.jpeg" alt="Pemain MiFamilia sedang bersiap menerima bola">
+                        <div class="about-card">
+                            <strong>Built for families, friends, and serious players.</strong>
+                            <span>Social enough for weekend play, structured enough for progress.</span>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <p class="section-kicker">Tentang MiFamilia</p>
+                        <h2>Lebih dari tempat main, ini ruang untuk keluarga dan relasi.</h2>
+                        <p>Mi Familia Padel Club dirancang sebagai destinasi premium yang menyatukan olahraga, kenyamanan keluarga, komunitas profesional, dan ruang kerja santai dalam satu tempat.</p>
+                        <p>Dari first-timer sampai pemain kompetitif, dari pebisnis sampai keluarga muda, semua bisa menikmati pengalaman yang aman, hangat, dan tetap berkelas.</p>
+                        <div class="about-points">
+                            <div class="about-point">
+                                <span>01</span>
+                                <div>
+                                    <strong>Family-friendly dan aman</strong>
+                                    <p>Playground anak, area nyaman, dan flow club yang rapi membuat member bisa bermain sambil membawa keluarga.</p>
+                                </div>
+                            </div>
+                            <div class="about-point">
+                                <span>02</span>
+                                <div>
+                                    <strong>Lengkap untuk kerja dan santai</strong>
+                                    <p>Datang untuk bermain, meeting di VIP lounge, quality time keluarga, atau sekadar menikmati suasana klub yang premium.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team reveal" id="team">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Team Introduction</p>
+                            <h2>Dipimpin oleh orang yang memahami hospitality, sport, dan komunitas.</h2>
+                        </div>
+                        <p>Mi Familia dibangun dengan standar layanan premium dan operasional court yang rapi, agar setiap member merasakan pengalaman klub yang konsisten sejak datang sampai selesai bermain.</p>
+                    </div>
+                    <div class="team-grid">
+                        <article class="team-card">
+                            <img src="team_introduction/founder.jpeg" alt="Founder Mi Familia Padel Club">
+                            <div class="team-info">
+                                <span class="team-role">Founder</span>
+                                <h3>Ricky</h3>
+                                <p>Mengembangkan visi Mi Familia sebagai padel club premium yang ramah keluarga, relevan untuk profesional, dan nyaman untuk relasi bisnis.</p>
+                            </div>
+                        </article>
+                        <article class="team-card">
+                            <img src="team_introduction/court_manager.jpeg" alt="Court Manager Mi Familia Padel Club">
+                            <div class="team-info">
+                                <span class="team-role">Court Manager</span>
+                                <h3>Indra</h3>
+                                <p>Menjaga kualitas operasional lapangan, flow booking, kesiapan fasilitas, dan kenyamanan member maupun keluarga setiap hari.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact reveal" id="contact">
+                <div class="container">
+                    <div class="contact-panel">
+                        <div>
+                            <p class="section-kicker">Start playing</p>
+                            <h2>Siap main padel sambil bawa keluarga?</h2>
+                            <p>Hubungi tim Mi Familia untuk booking court, trial session, membership, family visit, atau kebutuhan meeting dan corporate event.</p>
+                            <a class="btn btn-primary" href="https://wa.me/6282166888911">Chat WhatsApp</a>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-row">
+                                <span>Location</span>
+                                <a href="https://l.instagram.com/?u=https%3A%2F%2Fmaps.app.goo.gl%2FD3DwPtLaoJYd2hDo6%3Fg_st%3Dic%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn1etdr66bRxJKquTWQbp9dqSCo8Gtu_thBkUD3Y8Fj8MvpsU4OplVfeykUBQ_aem_EX9tvK2_sdRLUU09k4-4sQ&e=AUABqWM7W3XA79_PRevaWrlFqMGszxTrRDM_jUNMQe3h_TmTB6VyFjG4tt2ysbz30KAQwCdc_SceKGVvjRk2CLCER9MkdiIKpWgaxZ15hO_qw1EYs7FKtK2z2M_xR2nUaREwdfc" target="_blank" rel="noopener">Buka lokasi Mi Familia</a>
+                            </div>
+                            <div class="contact-row">
+                                <span>Phone</span>
+                                <a href="tel:+6282166888911">+62 821-6688-8911</a>
+                            </div>
+                            <div class="contact-row">
+                                <span>Email</span>
+                                <a href="mailto:info@mifamilia.com">info@mifamilia.com</a>
+                            </div>
+                            <div class="contact-row">
+                                <span>Hours</span>
+                                <strong>Daily, 07.00 - 22.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-row">
+                <div>
+                    <strong>MiFamilia Padel Club</strong><br>
+                    &copy; 2026. All rights reserved.
+                </div>
+                <div class="social-links" aria-label="Social links">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="TikTok">TT</a>
+                    <a href="https://wa.me/6282166888911" aria-label="WhatsApp">WA</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.16 });
+
+        document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    </script>
+</body>
+</html>
